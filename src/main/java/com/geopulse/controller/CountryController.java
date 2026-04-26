@@ -39,6 +39,11 @@ public class CountryController {
         return ResponseEntity.ok(countryService.getCountryDashboard(isoCode));
     }
 
+    @GetMapping("/analysis-watchlist")
+    public ResponseEntity<List<CountryDTO>> getAnalysisWatchlistCountries() {
+        return ResponseEntity.ok(countryService.getAnalysisWatchlistCountries());
+    }
+
     @PostMapping
     @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<CountryDTO> createCountry(@RequestBody CountryDTO dto) {

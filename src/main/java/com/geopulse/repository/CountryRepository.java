@@ -11,5 +11,6 @@ public interface CountryRepository extends JpaRepository<Country, Long> {
     Optional<Country> findByIsoCode(String isoCode);
     Optional<Country> findByName(String name);
     List<Country> findByRegion(String region);
+    List<Country> findByIsoCodeIn(List<String> isoCodes);
     boolean existsByIsoCode(String isoCode);
 }

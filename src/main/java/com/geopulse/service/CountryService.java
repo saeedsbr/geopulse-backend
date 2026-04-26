@@ -9,6 +9,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.Comparator;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -23,6 +24,9 @@ public class CountryService {
         private final NewsArticleRepository newsRepository;
         private final AnalysisVideoRepository videoRepository;
         private final ConflictStatRepository statRepository;
+
+        private static final List<String> ANALYSIS_WATCHLIST = List.of(
+                        "USA", "CHN", "IND", "SAU", "PAK", "IRN", "ISR", "RUS", "UKR", "GBR", "FRA", "DEU", "TUR", "EGY", "JPN");
 
         @Transactional(readOnly = true)
         public List<CountryDTO> getAllCountries() {
@@ -119,6 +123,14 @@ public class CountryService {
                                 .relations(relations)
                                 .economy(economy)
                                 .build();
+        }
+
+        @Transactional(readOnly = true)
+        public List<CountryDTO> getAnalysisWatchlistCountries() {
+                return countryRepository.findByIsoCodeIn(ANALYSIS_WATCHLIST).stream()
+                                .sorted(Comparator.comparing(country -> ANALYSIS_WATCHLIST.indexOf(country.getIsoCode())))
+                                .map(this::toDTO)
+                                .collect(Collectors.toList());
         }
 
         public CountryDTO createCountry(CountryDTO dto) {
