@@ -31,8 +31,7 @@ INSERT INTO countries (id, name, iso_code, region, flag_url) VALUES
 (27, 'Germany', 'DEU', 'Europe', '🇩🇪'),
 (28, 'Egypt', 'EGY', 'North Africa', '🇪🇬'),
 (29, 'Japan', 'JPN', 'East Asia', '🇯🇵'),
-(30, 'Brazil', 'BRA', 'South America', '🇧🇷'),
-(31, 'South Korea', 'KOR', 'East Asia', '🇰🇷');
+(30, 'Brazil', 'BRA', 'South America', '🇧🇷');
 
 -- Conflicts
 INSERT INTO conflicts (id, name, start_date, status, description, region, severity, created_at, updated_at) VALUES
